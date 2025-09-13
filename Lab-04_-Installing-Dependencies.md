@@ -8,6 +8,8 @@
 ## Step 2: Installing Docker
 <img width="1919" height="536" alt="Screenshot 2025-09-13 142723" src="https://github.com/user-attachments/assets/ff2f058d-c6b4-4cd2-b37c-ceac6c40c965" />
 
+### This is the Inline Bash Script That You Can Use
+
 ```bash
 # Add Docker's official GPG key:
 
