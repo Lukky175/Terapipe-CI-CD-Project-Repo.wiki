@@ -105,7 +105,7 @@ steps:
 ## Step 3: Terraform | Linting
 <img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/20b2347b-de84-4d6e-94f0-43c6b0f346a0" />
 
-Following is the Inline Bash script that you can use
+### Following is the Inline Bash script that you can use
 ```bash
 sudo docker run --rm -v "$(pwd)":/data -t ghcr.io/terraform-linters/tflint --chdir /data --disable-rule=terraform_unused_declarations
 ```
@@ -125,6 +125,8 @@ steps:
 
 ## Step 4: Terraform | Cost Estimation
 <img width="1919" height="536" alt="Screenshot 2025-09-13 184754" src="https://github.com/user-attachments/assets/cb2b04a9-e965-4144-a83d-ad8e608ff755" />
+
+### Following is the Inline Bash script that you can use
 
 ```bash
 sudo docker run --rm \
@@ -146,10 +148,12 @@ sudo docker run --rm \
 
 ### It is a best practice to secure your API's and credentials in a variable while running our pipeline, so we will store our API key into pipeline variable.
 
-<img width="1919" height="882" alt="image" src="https://github.com/user-attachments/assets/0d8ee795-d5b7-4f14-9d57-58d829dcd662" />
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/0d8ee795-d5b7-4f14-9d57-58d829dcd662" />
+
+![image](https://user-images.githubusercontent.com/99440004/173731152-39d46f74-a9a6-4091-a661-00da302f5dcb.png)
 
 ### You can also use the YAML commands for the same task
-![image](https://user-images.githubusercontent.com/99440004/173731152-39d46f74-a9a6-4091-a661-00da302f5dcb.png)
+
 ```
 steps:
 - bash: |
@@ -163,7 +167,7 @@ steps:
 ``` 
 
 ## Step 5: Terraform | Cost Difference
-<img width="1919" height="882" alt="image" src="https://github.com/user-attachments/assets/c37ec3c6-3cbd-4c2a-9b12-dc019f7c2fe4" />
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/c37ec3c6-3cbd-4c2a-9b12-dc019f7c2fe4" />
 
 ```bash
 sudo docker run --rm \
@@ -178,8 +182,9 @@ sudo docker run --rm \
 
 
 ### Using same previous tool `infracost` to calculate the difference between our present state & desired state of our configuration
-### You can also use the YAML commands for the same task
 ![image](https://user-images.githubusercontent.com/99440004/173731336-4bb17d81-0961-4a94-a301-0bb83f916a3c.png)
+### You can also use the YAML commands for the same task
+
 ```
 steps:
 - bash: |
