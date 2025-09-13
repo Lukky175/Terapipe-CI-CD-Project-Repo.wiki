@@ -6,21 +6,25 @@
 ![image](https://user-images.githubusercontent.com/99440004/173701820-6de95eae-6ab8-4c45-872b-5c6826e01ad5.png)
 
 ## Step 2: Installing Docker
-![image](https://user-images.githubusercontent.com/99440004/173701968-1b74991f-3ff8-4998-97b2-e4a3e3ca530a.png)
+<img width="1919" height="536" alt="Screenshot 2025-09-13 142723" src="https://github.com/user-attachments/assets/ff2f058d-c6b4-4cd2-b37c-ceac6c40c965" />
+
 ### You can also use the YAML commands for the same task
 ```
 steps:
 - bash: |
-   sudo apt update
-   sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
-   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-   sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
-   sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
-   sudo apt update
-   apt-cache policy docker-ce
-   sudo apt install docker-ce -y
-   sudo systemctl start docker
+    sudo apt update
+    sudo apt install -y ca-certificates curl apt-transport-https software-properties-common
+    sudo install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo tee /etc/apt/keyrings/docker.asc > /dev/null
+    sudo chmod a+r /etc/apt/keyrings/docker.asc
 
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+    https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | \
+    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+    sudo apt update
+    sudo apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    sudo systemctl start docker
   displayName: 'Install Docker'
 ```
 
