@@ -169,6 +169,8 @@ steps:
 ## Step 5: Terraform | Cost Difference
 <img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/c37ec3c6-3cbd-4c2a-9b12-dc019f7c2fe4" />
 
+### Following is the Inline Bash script that you can use
+
 ```bash
 sudo docker run --rm \
   -e INFRACOST_API_KEY=$INFRACOST_API_KEY \
