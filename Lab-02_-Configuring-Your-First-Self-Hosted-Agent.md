@@ -49,6 +49,9 @@ And you're done with your ADO Self Hosted Agent Configuration
 
 ## Step 6:
 ### Now Run `./run.sh` to bring your agent from Offline to Online
-<img width="1919" height="536" alt="Screenshot 2025-09-13 030228" src="https://github.com/user-attachments/assets/4cc77200-aeb8-4246-bc06-fbadddef5815" />
-![WhatsApp Image 2025-09-12 at 22 28 59_164d24a3](https://github.com/user-attachments/assets/6d211a75-126e-4615-b827-7d4a1ada8b04)
+<img width="1919" height="536" alt="Screenshot 2025-09-13 083550" src="https://github.com/user-attachments/assets/aca8c654-e622-4aa5-acc8-f34111ffc6f2" />
+
+
+![SS](https://github.com/user-attachments/assets/9131b228-7fb7-4c41-8831-113514b7f7ae)
+
 
