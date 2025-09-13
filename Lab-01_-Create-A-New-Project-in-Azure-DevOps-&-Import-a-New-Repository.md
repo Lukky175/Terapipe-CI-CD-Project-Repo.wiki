@@ -12,8 +12,8 @@
 ## Step 3:
 ### Import a new repository or initialize an empty repo and commit your new code
 ### Click Import Repo
-<img width="1919" height="535" alt="Screenshot 2025-09-13 023446" src="https://github.com/user-attachments/assets/5d972bd3-dbcd-4024-a37e-602534c98578" />
+<img width="1919" height="505" alt="Screenshot 2025-09-13 023446" src="https://github.com/user-attachments/assets/5d972bd3-dbcd-4024-a37e-602534c98578" />
 ### Paste the URL -> https://github.com/Lukky175/Terapipe-CI-CD-Project-Repo.git -> Write a name to the Repo
-<img width="1919" height="535" alt="image" src="https://github.com/user-attachments/assets/a36508de-592b-4600-85d8-d9e1f4c51ac4" />
+<img width="1919" height="505" alt="image" src="https://github.com/user-attachments/assets/a36508de-592b-4600-85d8-d9e1f4c51ac4" />
 ### Your repo will look like this:
-<img width="1919" height="535" alt="image" src="https://github.com/user-attachments/assets/b24043a5-5c72-4dbf-b635-1ad50fc61b53" />
+<img width="1919" height="505" alt="image" src="https://github.com/user-attachments/assets/b24043a5-5c72-4dbf-b635-1ad50fc61b53" />
