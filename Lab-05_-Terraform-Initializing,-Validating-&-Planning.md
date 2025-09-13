@@ -62,7 +62,10 @@ steps:
 ```
 
 ## Step 3: Terraform | Validate
-<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/893c5f33-f23a-465b-bbbc-869e94fb50ee" />### Use the `terraform validate` command to validate your terraform code
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/893c5f33-f23a-465b-bbbc-869e94fb50ee" />
+
+### Use the `terraform validate` command to validate your terraform code
+
 ### You can also use the YAML commands for the same task
 ```
 steps:
