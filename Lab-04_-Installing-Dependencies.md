@@ -8,6 +8,26 @@
 ## Step 2: Installing Docker
 <img width="1919" height="536" alt="Screenshot 2025-09-13 142723" src="https://github.com/user-attachments/assets/ff2f058d-c6b4-4cd2-b37c-ceac6c40c965" />
 
+```bash
+# Add Docker's official GPG key:
+
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+# Installing Docker (auto yes, ~430MB download, no prompts)
+sudo apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+```
+
 ### You can also use the YAML commands for the same task
 ```
 steps:
