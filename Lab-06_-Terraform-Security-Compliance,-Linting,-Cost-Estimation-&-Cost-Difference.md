@@ -126,12 +126,27 @@ steps:
 ## Step 4: Terraform | Cost Estimation
 <img width="1919" height="536" alt="Screenshot 2025-09-13 184754" src="https://github.com/user-attachments/assets/cb2b04a9-e965-4144-a83d-ad8e608ff755" />
 
+```bash
+sudo docker run --rm \
+  -e INFRACOST_API_KEY=$INFRACOST_API_KEY \
+  -v "$(pwd):/src" \
+  infracost/infracost breakdown \
+  --path /src/plan.json \
+  --format json \
+  --out-file /src/infracost-base.json \
+  --show-skipped
+```
 
 ### Here we are using a docker image of `infracost` as a tool to calculate our estimated cost for our terraform code
 ### For this you need to generate an API key.
 ### To generate the API key you need to install infracost in your system using `curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh` and then run `infracost register` command to register yourself using your Username & E-mail.
+
+![API Key](https://github.com/user-attachments/assets/e87a551a-dbe5-40b2-9a88-59b922896b5f)
+
+
 ### It is a best practice to secure your API's and credentials in a variable while running our pipeline, so we will store our API key into pipeline variable.
-![image](https://user-images.githubusercontent.com/99440004/174030266-3f0b714b-657c-479a-b2a7-c25b83cd725c.png)
+
+<img width="1919" height="882" alt="image" src="https://github.com/user-attachments/assets/0d8ee795-d5b7-4f14-9d57-58d829dcd662" />
 
 ### You can also use the YAML commands for the same task
 ![image](https://user-images.githubusercontent.com/99440004/173731152-39d46f74-a9a6-4091-a661-00da302f5dcb.png)
@@ -148,7 +163,20 @@ steps:
 ``` 
 
 ## Step 5: Terraform | Cost Difference
-![image](https://user-images.githubusercontent.com/99440004/173707386-2f2ab103-8496-492e-aed3-5d5d07a24196.png)
+<img width="1919" height="882" alt="image" src="https://github.com/user-attachments/assets/c37ec3c6-3cbd-4c2a-9b12-dc019f7c2fe4" />
+
+```bash
+sudo docker run --rm \
+  -e INFRACOST_API_KEY=$INFRACOST_API_KEY \
+  -v "$(pwd):/src" \
+  infracost/infracost diff \
+  --path /src/plan.json \
+  --compare-to /src/infracost-base.json \
+  --show-skipped
+
+```
+
+
 ### Using same previous tool `infracost` to calculate the difference between our present state & desired state of our configuration
 ### You can also use the YAML commands for the same task
 ![image](https://user-images.githubusercontent.com/99440004/173731336-4bb17d81-0961-4a94-a301-0bb83f916a3c.png)
