@@ -57,8 +57,7 @@ steps:
 ```
 
 ## Step 3: Terraform | Validate
-![image](https://user-images.githubusercontent.com/99440004/173704550-3353f78d-7486-4b20-a751-7294b3b3cbcf.png)
-### Use the `terraform validate` command to validate your terraform code
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/893c5f33-f23a-465b-bbbc-869e94fb50ee" />### Use the `terraform validate` command to validate your terraform code
 ### You can also use the YAML commands for the same task
 ```
 steps:
@@ -75,7 +74,8 @@ steps:
 ```
 
 ## Step 4: Terraform | Plan
-![image](https://user-images.githubusercontent.com/99440004/173704850-2afa55b2-313e-4a30-9f6f-ec399bfd34ef.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/bd7ed71b-894b-4211-9d12-4c2f5714765a" />
+
 ### Use the `terraform plan -lock=false -out=plan.out` command to plan your terraform code with a output file.
 ### Here again you need to provide your Azure Subscription id
 ### You can also use the YAML commands for the same task
