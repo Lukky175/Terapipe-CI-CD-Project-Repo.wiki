@@ -53,57 +53,86 @@ steps:
 ## Step 3: Install Azure CLI
 ### This will install Azure ClI into our linux system.
 ### For once we need to run `az login` to give our system the access to our azure cloud active subscription
-![image](https://user-images.githubusercontent.com/99440004/173702193-2ec89a2a-2a47-4e7a-8c95-aca6ed76075a.png)
+<img width="1918" height="536" alt="Screenshot 2025-09-13 154144" src="https://github.com/user-attachments/assets/d43dd0c7-7c79-4b6e-a27f-da65c7e1b1d0" />
+
+### This is the Inline Bash Script That You Can Use
+
+```bash
+
+    sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release -y
+
+    curl -sL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc.gpg > /dev/null
+
+    AZ_REPO=$(lsb_release -cs)
+    echo "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli/ $AZ_REPO main" | sudo tee /etc/apt/sources.list.d/azure-cli.list
+
+
+    sudo apt-get install azure-cli -y
+
+    az version
+```
+
 ### You can also use the YAML commands for the same task 
 ```
 steps:
 - bash: |
-   sudo apt-get update 
-   sudo apt-get install ca-certificates curl apt-transport-https lsb-release gnupg -y
-   curl -sL https://packages.microsoft.com/keys/microsoft.asc |
-       gpg --dearmor |
-       sudo tee /etc/apt/trusted.gpg.d/microsoft.gpg > /dev/null
-   AZ_REPO=$(lsb_release -cs)
-   echo "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli/ $AZ_REPO main" |
-       sudo tee /etc/apt/sources.list.d/azure-cli.list
-   sudo apt-get update
-   sudo apt-get install azure-cli -y
-   sudo apt install unzip -y
- 
+    sudo apt-get update 
+    sudo apt-get install -y ca-certificates curl apt-transport-https lsb-release gnupg
+    curl -sL https://packages.microsoft.com/keys/microsoft.asc | \
+        gpg --dearmor | \
+        sudo tee /etc/apt/trusted.gpg.d/microsoft.gpg > /dev/null
+    AZ_REPO=$(lsb_release -cs)
+    echo "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli/ $AZ_REPO main" | \
+        sudo tee /etc/apt/sources.list.d/azure-cli.list
+    sudo apt-get update
+    sudo apt-get install -y azure-cli unzip
+    az version
   displayName: 'Install Azure CLI'
-
 ```
 
 ## Step 4: Install Terraform 1.1.8
-![image](https://user-images.githubusercontent.com/99440004/173702508-68b62858-3827-48a1-8cb8-5c3f980eb307.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/e17db3ef-53a5-4f2b-b9c3-ee2a7c455ed2" />
+
 ### You can also use the YAML commands for the same task 
+
 ```
 steps:
 - task: ms-devlabs.custom-terraform-tasks.custom-terraform-installer-task.TerraformInstaller@0
-
   displayName: 'Install Terraform 1.1.8'
-
   inputs:
     terraformVersion: 1.1.8
 ```
 
 ## Step 5: Pulling Required Docker Images
-![image](https://user-images.githubusercontent.com/99440004/173702675-f5c85e68-c9ce-4b21-bda9-7e72a990ea7b.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/c0e2e89a-8c65-40c1-a3c6-7c48693023a7" />
+
+### This is the Inline Bash Script That You Can Use
+
+```bash
+
+#!/bin/bash
+# Pull tfsec image
+sudo docker pull tfsec/tfsec:v1.13.2-arm64v8
+
+# Pull tflint image
+sudo docker pull ghcr.io/terraform-linters/tflint:v0.35.0
+
+# Pull infracost image
+sudo docker pull infracost/infracost:0.9
+```
+
 ### You can also use the YAML commands for the same task 
 ```
 steps:
 - bash: |
-   # TFSEC
-   sudo docker pull tfsec/tfsec:v1.13.2-arm64v8
-   
-   # TFLINT
-   sudo docker pull ghcr.io/terraform-linters/tflint:v0.35.0
-   
-   # InfraCost
-   sudo docker pull infracost/infracost:0.9
-   
+    # Pull tfsec image
+    sudo docker pull tfsec/tfsec:v1.13.2-arm64v8
 
-  displayName: 'Pulling Required Docker Images'
+    # Pull tflint image
+    sudo docker pull ghcr.io/terraform-linters/tflint:v0.35.0
 
+    # Pull infracost image
+    sudo docker pull infracost/infracost:0.9
+  displayName: 'Pull Security & Cost Analysis Docker Images'
 
 ```
