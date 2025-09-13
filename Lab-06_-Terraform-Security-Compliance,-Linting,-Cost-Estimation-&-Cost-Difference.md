@@ -6,7 +6,15 @@
 
 
 ## Step 2: Terraform | TFSEC
-![image](https://user-images.githubusercontent.com/99440004/173705458-bb4c66bb-f71b-4c16-8f9b-b4bc9a43287f.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/bff66cb0-395c-45d9-8303-a5a136c8d3f9" />
+
+### Following is the Inline Bash Script That You Can Use
+
+```bash
+# sudo docker run --rm -v "$(pwd):/src" aquasec/tfsec /src --tfvars-file /src/terraform.tfvars
+sudo docker run --rm -v "$(pwd):/src" aquasec/tfsec /src --tfvars-file /src/terraform.tfvars --soft-fail
+```
+
 ### Here we are using `Tfsec` as a terraform compliance tool for our code. 
 ### Using this tool we can configure our custom checks for our code and can monitor their compliance.
 ### A Custom checks file will be stored in our code in following way:
@@ -95,20 +103,30 @@ steps:
 ``` 
 
 ## Step 3: Terraform | Linting
-![image](https://user-images.githubusercontent.com/99440004/173706552-69272e3d-5a15-49bf-bfdf-83b117d180ff.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/20b2347b-de84-4d6e-94f0-43c6b0f346a0" />
+
+Following is the Inline Bash script that you can use
+```bash
+sudo docker run --rm -v "$(pwd)":/data -t ghcr.io/terraform-linters/tflint --chdir /data --disable-rule=terraform_unused_declarations
+```
+
 ### Here we are using a docker image of `tflint` as a tool to lint out Terraform Code
+
+
 ### You can also use the YAML commands for the same task
 ```
 steps:
 - bash: |
-   sudo docker run --rm -v $(pwd):/data -t ghcr.io/terraform-linters/tflint
-   
-  displayName: 'Terraform : Linting'
-  condition: succeededOrFailed()
+    sudo docker run --rm -v "$(pwd)":/data -t ghcr.io/terraform-linters/tflint \
+      --chdir /data --disable-rule=terraform_unused_declarations
+  displayName: 'Run TFLint with Docker'
+
 ``` 
 
 ## Step 4: Terraform | Cost Estimation
-![image](https://user-images.githubusercontent.com/99440004/173706692-b3de8aaa-9125-4e7d-b3cd-ecaba3c04501.png)
+<img width="1919" height="536" alt="Screenshot 2025-09-13 184754" src="https://github.com/user-attachments/assets/cb2b04a9-e965-4144-a83d-ad8e608ff755" />
+
+
 ### Here we are using a docker image of `infracost` as a tool to calculate our estimated cost for our terraform code
 ### For this you need to generate an API key.
 ### To generate the API key you need to install infracost in your system using `curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh` and then run `infracost register` command to register yourself using your Username & E-mail.
