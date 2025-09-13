@@ -27,7 +27,7 @@ steps:
 ``` 
 
 ## Step 3: Copy Files to: report
-<img width="1919" height="883" alt="image" src="https://github.com/user-attachments/assets/6fc0c010-a6f0-495d-9a44-2dc34cea2173" />
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/6fc0c010-a6f0-495d-9a44-2dc34cea2173" />
 
 ### This will copy all the generated logs into reports directory
 ### You can also use the YAML commands for the same task
@@ -42,8 +42,10 @@ steps:
 
 ``` 
 
-## Step 4: Publish Artifact: Release
-<img width="1919" height="884" alt="image" src="https://github.com/user-attachments/assets/6f58702e-99c9-4088-a510-3d172cb8db04" />
+## Step 4: Cleaning Workspace Directory
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/6f58702e-99c9-4088-a510-3d172cb8db04" />
+
+### You can use the following Inline Bash Script
 
 ```bash
 #!/bin/bash
@@ -85,9 +87,11 @@ steps:
   displayName: 'Cleanup Workspace'
 
 ```
+## Step 5: Publish Artifact: Release
 
 ### Publishing Release Artifact
-![image](https://user-images.githubusercontent.com/99440004/173723347-9bf1290a-28a7-4717-9567-22083d50fbd7.png)
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/977cf499-f190-4c38-9402-fdec2f6a7742" />
+
 ### This Release Artifact will trigger the Release (Terraform-CD) Pipeline.
 ### If in case pipeline fails, Release Artifact will not be generated hence Release Pipeline will not be triggered.
 ### You can also use the YAML commands for the same task
@@ -101,10 +105,10 @@ steps:
   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
 ``` 
 
-## Step 5: Publish Artifact: report
-![image](https://user-images.githubusercontent.com/99440004/173722211-23f331f8-2f44-4bda-aaa1-28409fb92574.png)
-### Publishing Report Artifact
-![image](https://user-images.githubusercontent.com/99440004/173723443-5dacb622-022c-47b1-b316-03f56185e6b9.png)
+## Step 6: Publish Artifact: report
+<img width="1919" height="536" alt="image" src="https://github.com/user-attachments/assets/b6e8a428-b4d0-4969-aca9-cabaef30b009" />
+
+
 ### You can also use the YAML commands for the same task
 ```
 steps:
