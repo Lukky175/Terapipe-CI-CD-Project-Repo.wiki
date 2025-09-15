@@ -2,7 +2,8 @@
 
 This project showcases the implementation of a **Terraform-based Infrastructure as Code (IaC) pipeline** using **Azure DevOps CI/CD**.  
 The goal is to automate infrastructure provisioning on Azure while ensuring **security, cost awareness, compliance, and reliability**.
-
+---
+<img width="2231" height="261" alt="CI_CD Diagram drawio" src="https://github.com/user-attachments/assets/cbda9fbe-ca6e-40a7-9cbf-88295efae271" />
 ---
 
 ## Pipeline Stages
