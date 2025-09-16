@@ -42,7 +42,4 @@ The goal is to automate infrastructure provisioning on Azure while ensuring **se
 - **tfsec, tflint, Infracost** (security, linting, cost)  
 - **Bash scripts** (automation, validation, cleanup, logging)  
 - **Azure Infrastructure** (Resource Groups, VNets, Subnets, VMs)  
-
 ---
-
-📄 This documentation guides you through the **workflow, pipeline configuration, scripts, reports, and deployment process**.
